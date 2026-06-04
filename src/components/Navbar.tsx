@@ -27,6 +27,9 @@ const Navbar = () => {
           <Link to="/categoria/sudaderas" className="font-body text-sm text-muted-foreground hover:text-primary transition-colors">
             Sudaderas
           </Link>
+          <Link to="/categoria/camisetas" className="font-body text-sm text-muted-foreground hover:text-primary transition-colors">
+            Camisetas
+          </Link>
           <a href="/#about" className="font-body text-sm text-muted-foreground hover:text-primary transition-colors">
             Nosotros
           </a>

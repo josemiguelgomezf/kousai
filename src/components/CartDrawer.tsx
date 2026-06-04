@@ -69,6 +69,9 @@ const CartDrawer = () => {
                     ) : (
                       item.size && <p className="font-body text-xs text-muted-foreground">Talla: {item.size}</p>
                     )}
+                    {item.backLogo && (
+                      <p className="font-body text-xs text-muted-foreground">Logo trasero: {item.backLogo}</p>
+                    )}
                     {item.unitPrice ?? item.product.price ? (
                       <p className="font-body font-bold text-primary mt-1">
                         {(item.unitPrice ?? item.product.price ?? 0).toFixed(2)} EUR
@@ -79,7 +82,7 @@ const CartDrawer = () => {
                     <div className="flex items-center gap-2 mt-2">
                       <button
                         onClick={() =>
-                          updateQuantity(item.product.id, item.quantity - 1, item.size, item.subSize, item.color)
+                          updateQuantity(item.product.id, item.quantity - 1, item.size, item.subSize, item.color, item.backLogo)
                         }
                         className="w-7 h-7 rounded-full bg-muted flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
                       >
@@ -88,14 +91,14 @@ const CartDrawer = () => {
                       <span className="font-body font-semibold text-sm w-6 text-center">{item.quantity}</span>
                       <button
                         onClick={() =>
-                          updateQuantity(item.product.id, item.quantity + 1, item.size, item.subSize, item.color)
+                          updateQuantity(item.product.id, item.quantity + 1, item.size, item.subSize, item.color, item.backLogo)
                         }
                         className="w-7 h-7 rounded-full bg-muted flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
                       >
                         <Plus size={14} />
                       </button>
                       <button
-                        onClick={() => removeItem(item.product.id, item.size, item.subSize, item.color)}
+                        onClick={() => removeItem(item.product.id, item.size, item.subSize, item.color, item.backLogo)}
                         className="ml-auto text-muted-foreground hover:text-destructive transition-colors"
                       >
                         <Trash2 size={16} />

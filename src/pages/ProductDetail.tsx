@@ -9,6 +9,24 @@ import { useCart } from "@/context/CartContext";
 import { getProductById } from "@/data/products";
 import { toast } from "@/hooks/use-toast";
 
+const backLogoOptions = [
+  {
+    id: "logo1",
+    label: "Logo 1",
+    image: new URL("../logos/logo1.jpeg", import.meta.url).href,
+  },
+  {
+    id: "logo2",
+    label: "Logo 2",
+    image: new URL("../logos/logo2.jpeg", import.meta.url).href,
+  },
+  {
+    id: "logo3",
+    label: "Logo 3",
+    image: new URL("../logos/logo3.jpeg", import.meta.url).href,
+  },
+];
+
 const LETTER_SIZES_ADULT = ["XS", "S", "M", "L", "XL", "XXL"];
 const LETTER_SIZES_CHILD = ["5-6 años", "7-8 años", "9-11 años", "12-14 años"];
 
@@ -20,6 +38,7 @@ const ProductDetail = () => {
   const [selectedColor, setSelectedColor] = useState("");
   const [selectedFit, setSelectedFit] = useState("");
   const [selectedSize, setSelectedSize] = useState("");
+  const [selectedBackLogo, setSelectedBackLogo] = useState("");
   const { addItem, setIsOpen } = useCart();
 
   if (!product) {
@@ -74,6 +93,7 @@ const ProductDetail = () => {
     setSelectedColor(defaultColor);
     setSelectedFit("");
     setSelectedSize("");
+    setSelectedBackLogo(product?.category === "Camisetas" ? backLogoOptions[0].id : "");
     setActiveImageIndex(0);
   }, [defaultColor, product.id]);
 
@@ -96,16 +116,20 @@ const ProductDetail = () => {
 
   const handleAddToCart = () => {
     if (!selectedVariant || selectedFitPrice === null || !selectedFit || !selectedSize || !selectedColor) return;
+    if (product.category === "Camisetas" && !selectedBackLogo) return;
     addItem(product, 1, {
       size: selectedFit,
       subSize: selectedSize,
       color: selectedColor,
       unitPrice: selectedFitPrice,
       image: selectedVariant.image,
+      backLogo: selectedBackLogo || undefined,
     });
     toast({
       title: "Añadido correctamente",
-      description: `${product.name} · Color ${selectedColor} · ${selectedFit} ${selectedSize} · x1`,
+      description: `${product.name} · Color ${selectedColor} · ${selectedFit} ${selectedSize}${
+        product.category === "Camisetas" && selectedBackLogo ? ` · ${selectedBackLogo}` : ""
+      } · x1`,
       action: (
         <ToastAction
           altText="Ir al carrito"
@@ -219,6 +243,35 @@ const ProductDetail = () => {
                 </p>
               </div>
 
+              {product.category === "Camisetas" && (
+                <div className="mb-8">
+                  <h2 className="font-heading text-2xl text-foreground mb-3">Logo trasero</h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {backLogoOptions.map((logo) => {
+                      const isActive = selectedBackLogo === logo.id;
+                      return (
+                        <button
+                          key={logo.id}
+                          type="button"
+                          onClick={() => setSelectedBackLogo(logo.id)}
+                          className={`flex flex-col items-center gap-2 p-3 rounded-xl border text-sm font-body transition-colors text-left ${
+                            isActive
+                              ? "bg-primary text-primary-foreground border-primary"
+                              : "bg-transparent text-foreground border-border hover:border-primary hover:text-primary"
+                          }`}
+                        >
+                          <img src={logo.image} alt={logo.label} className="w-full h-24 object-contain" />
+                          <span>{logo.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="font-body text-xs text-muted-foreground mt-3">
+                    Elige el logo que quieres en la parte trasera de la camiseta.
+                  </p>
+                </div>
+              )}
+
               <div className="mb-8">
                 <h2 className="font-heading text-2xl text-foreground mb-3">Tipo</h2>
                 <div className="flex flex-wrap gap-3">
@@ -287,7 +340,14 @@ const ProductDetail = () => {
                 onClick={handleAddToCart}
                 className="w-full"
                 size="lg"
-                disabled={!selectedVariant || selectedFitPrice === null || !selectedFit || !selectedSize || !selectedColor}
+                disabled={
+                  !selectedVariant ||
+                  selectedFitPrice === null ||
+                  !selectedFit ||
+                  !selectedSize ||
+                  !selectedColor ||
+                  (product.category === "Camisetas" && !selectedBackLogo)
+                }
               >
                 <ShoppingBag size={18} className="mr-2" />
                 {selectedFitPrice === null || !selectedFit || !selectedSize ? "Elige una talla" : "Añadir al carrito"}

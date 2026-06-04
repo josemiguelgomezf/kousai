@@ -41,6 +41,7 @@ const Checkout = () => {
           color: item.color || null,
           size: item.size || null,
           subSize: item.subSize || null,
+          backLogo: item.backLogo || null,
           unitPrice: item.unitPrice ?? item.product.price ?? 0,
         })),
         buyer: {
@@ -69,8 +70,9 @@ const Checkout = () => {
           const colorText = item.color ? ` · Color ${item.color}` : "";
           const sizeText = item.size ? ` · Talla ${item.size}` : "";
           const subSizeText = item.subSize ? ` ${item.subSize}` : "";
+          const backLogoText = item.backLogo ? ` · Logo trasero ${item.backLogo}` : "";
           const lineTotal = (item.unitPrice * item.quantity).toFixed(2);
-          return `${item.name}${colorText}${sizeText}${subSizeText} x${item.quantity} = ${lineTotal} EUR`;
+          return `${item.name}${colorText}${sizeText}${subSizeText}${backLogoText} x${item.quantity} = ${lineTotal} EUR`;
         })
         .join("\n");
 
@@ -79,9 +81,10 @@ const Checkout = () => {
           const colorText = item.color ? ` · Color ${item.color}` : "";
           const sizeText = item.size ? ` · Talla ${item.size}` : "";
           const subSizeText = item.subSize ? ` ${item.subSize}` : "";
+          const backLogoText = item.backLogo ? ` · Logo trasero ${item.backLogo}` : "";
           const lineTotal = (item.unitPrice * item.quantity).toFixed(2);
           return `<tr>
-  <td style="padding:8px 0;">${item.name}${colorText}${sizeText}${subSizeText} x${item.quantity}</td>
+  <td style="padding:8px 0;">${item.name}${colorText}${sizeText}${subSizeText}${backLogoText} x${item.quantity}</td>
   <td style="padding:8px 0; text-align:right;">${lineTotal} €</td>
 </tr>`;
         })
@@ -319,6 +322,7 @@ const Checkout = () => {
                         ) : (
                           item.size && <p className="font-body text-xs text-muted-foreground">Talla: {item.size}</p>
                         )}
+                        {item.backLogo && <p className="font-body text-xs text-muted-foreground">Logo trasero: {item.backLogo}</p>}
                       </div>
                       <p className="font-body font-bold text-foreground">
                         {item.unitPrice ?? item.product.price

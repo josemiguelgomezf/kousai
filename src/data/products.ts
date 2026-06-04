@@ -13,7 +13,7 @@ export interface Product {
   price: number | null;
   image: string;
   gallery: string[];
-  category: "Sudaderas" | "Hoodies";
+  category: "Sudaderas" | "Hoodies" | "Camisetas";
   isNew: boolean;
   description?: string;
   variants: ProductVariant[];
@@ -163,6 +163,84 @@ export const products: Product[] = [
       },
     ],
   }),
+  createProduct({
+    id: "camiseta-kousai",
+    name: "Camiseta Kousai",
+    category: "Camisetas",
+    description: "Camiseta Kousai con logo frontal original y logo trasero personalizable.",
+    variants: [
+      {
+        color: "Blanco",
+        price: 29.99,
+        image: new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.29.jpeg", import.meta.url).href,
+        gallery: [
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.29.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.38.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.53.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.58.25.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.58.54.jpeg", import.meta.url).href,
+        ],
+        sizes: sizeOptions,
+        isNew: true,
+      },
+      {
+        color: "Gris",
+        price: 29.99,
+        image: new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.29.jpeg", import.meta.url).href,
+        gallery: [
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.29.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.38.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.53.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.58.25.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.58.54.jpeg", import.meta.url).href,
+        ],
+        sizes: sizeOptions,
+        isNew: true,
+      },
+      {
+        color: "Verde",
+        price: 29.99,
+        image: new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.29.jpeg", import.meta.url).href,
+        gallery: [
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.29.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.38.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.53.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.58.25.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.58.54.jpeg", import.meta.url).href,
+        ],
+        sizes: sizeOptions,
+        isNew: true,
+      },
+      {
+        color: "Azul Celeste",
+        price: 29.99,
+        image: new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.29.jpeg", import.meta.url).href,
+        gallery: [
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.29.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.38.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.53.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.58.25.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.58.54.jpeg", import.meta.url).href,
+        ],
+        sizes: sizeOptions,
+        isNew: true,
+      },
+      {
+        color: "Teja",
+        price: 29.99,
+        image: new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.29.jpeg", import.meta.url).href,
+        gallery: [
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.29.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.38.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.57.53.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.58.25.jpeg", import.meta.url).href,
+          new URL("../imagenes_camisetas/WhatsApp Image 2026-06-01 at 13.58.54.jpeg", import.meta.url).href,
+        ],
+        sizes: sizeOptions,
+        isNew: true,
+      },
+    ],
+  }),
 ];
 
 export const getProductById = (productId: string) => products.find((product) => product.id === productId);
@@ -170,9 +248,10 @@ export const getProductById = (productId: string) => products.find((product) => 
 export const getProductsByCategory = (category: ProductCategory) =>
   products.filter((product) => product.category === category);
 
-export const categoryOrder: ProductCategory[] = ["Hoodies", "Sudaderas"];
+export const categoryOrder: ProductCategory[] = ["Hoodies", "Sudaderas", "Camisetas"];
 
 export const categoryCounts: Record<ProductCategory, number> = {
   Sudaderas: getProductsByCategory("Sudaderas").length,
   Hoodies: getProductsByCategory("Hoodies").length,
+  Camisetas: getProductsByCategory("Camisetas").length,
 };
